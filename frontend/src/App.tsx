@@ -8,6 +8,7 @@ import { PredictionCard } from './components/PredictionCard.tsx'
 import { ShotControls } from './components/ShotControls.tsx'
 import { useShotPrediction } from './hooks/useShotPrediction.ts'
 import { checkHealth, isConnectivityError } from './lib/api.ts'
+import { IS_DEMO_MODE } from './lib/appMode.ts'
 import {
   DEFAULT_COMPARE_SHOT_B_CONTEXT,
   DEFAULT_COMPARE_SHOT_B_POINT,
@@ -212,7 +213,7 @@ export function App() {
               aria-pressed={isHistorical}
               onClick={() => handleModeChange('historical')}
             >
-              Historical Shots
+              {IS_DEMO_MODE ? 'Historical Shots (Local)' : 'Historical Shots'}
             </button>
             <button
               type="button"

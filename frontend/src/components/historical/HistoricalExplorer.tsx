@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useHistoricalShots } from '../../hooks/useHistoricalShots.ts'
+import { IS_DEMO_MODE } from '../../lib/appMode.ts'
 import { shotRecordKey } from '../../types/historical.ts'
 import type {
   HistoricalShotRecord,
@@ -10,14 +11,35 @@ import { HistoricalFiltersPanel } from './HistoricalFilters.tsx'
 import { HistoricalRink } from './HistoricalRink.tsx'
 import { HistoricalShotTable } from './HistoricalShotTable.tsx'
 import { HistoricalSummary } from './HistoricalSummary.tsx'
+import { LocalOnlyNotice } from './LocalOnlyNotice.tsx'
 
-export function HistoricalExplorer() {
+function isForbiddenMessage(error: string | null): boolean {
+  return typeof error === 'string' && /\(403\)/.test(error)
+}
+
+function FullHistoricalExplorer() {
   const [subView, setSubView] = useState<HistoricalSubView>('explore')
   const state = useHistoricalShots(subView === 'explore')
   const [selectedShotState, setSelectedShotState] = useState<{
     filterKey: string
     shotKey: string
   } | null>(null)
+
+  if (
+    isForbiddenMessage(state.metaError) ||
+    isForbiddenMessage(state.summaryError) ||
+    isForbiddenMessage(state.tableError) ||
+    isForbiddenMessage(state.mapError)
+  ) {
+    return (
+      <main
+        className="workspace workspace--historical"
+        aria-label="Historical Shots Explorer"
+      >
+        <LocalOnlyNotice />
+      </main>
+    )
+  }
 
   const selectedShotKey =
     selectedShotState?.filterKey === state.filterKey
@@ -132,4 +154,18 @@ export function HistoricalExplorer() {
       </div>
     </main>
   )
+}
+
+export function HistoricalExplorer() {
+  if (IS_DEMO_MODE) {
+    return (
+      <main
+        className="workspace workspace--historical"
+        aria-label="Historical Shots Explorer (Local Only)"
+      >
+        <LocalOnlyNotice />
+      </main>
+    )
+  }
+  return <FullHistoricalExplorer />
 }

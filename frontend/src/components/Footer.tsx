@@ -1,3 +1,4 @@
+import { IS_DEMO_MODE } from '../lib/appMode.ts'
 import type { AppMode } from '../types/shot.ts'
 
 interface FooterProps {
@@ -26,6 +27,12 @@ export function Footer({ mode = 'single' }: FooterProps) {
           <code>xg_model.joblib</code>), precomputed{' '}
           <strong>MoneyPuck xG</strong> (<code>xGoal</code>), and the{' '}
           <strong>2023–24 constant prior</strong>.
+        </p>
+      ) : mode === 'historical' && IS_DEMO_MODE ? (
+        <p className="site-footer__note">
+          Historical Shots is <strong>Local Only</strong> in the hosted demo.
+          Row-level archives and SQLite exploration are disabled by the API (
+          <code>HTTP 403</code>) and available only in local WSL development.
         </p>
       ) : mode === 'historical' ? (
         <p className="site-footer__note">

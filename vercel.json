@@ -1,0 +1,85 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "services": {
+    "frontend": {
+      "root": "frontend/",
+      "framework": "vite",
+      "devCommand": "VITE_APP_MODE=demo vite --host 127.0.0.1 --port $PORT --strictPort",
+      "buildCommand": "npm run build:demo"
+    },
+    "api": {
+      "root": "demo_api/",
+      "entrypoint": "index:app"
+    }
+  },
+  "rewrites": [
+    { "source": "/health", "destination": { "service": "api" } },
+    { "source": "/predict", "destination": { "service": "api" } },
+    { "source": "/evaluation", "destination": { "service": "api" } },
+    { "source": "/evaluation/(.*)", "destination": { "service": "api" } },
+    { "source": "/historical", "destination": { "service": "api" } },
+    { "source": "/historical/(.*)", "destination": { "service": "api" } },
+    { "source": "/docs", "destination": { "service": "api" } },
+    { "source": "/docs/(.*)", "destination": { "service": "api" } },
+    { "source": "/redoc", "destination": { "service": "api" } },
+    { "source": "/redoc/(.*)", "destination": { "service": "api" } },
+    { "source": "/openapi.json", "destination": { "service": "api" } },
+    { "source": "/artifacts", "destination": { "service": "api" } },
+    { "source": "/artifacts/(.*)", "destination": { "service": "api" } },
+    { "source": "/data", "destination": { "service": "api" } },
+    { "source": "/data/(.*)", "destination": { "service": "api" } },
+    { "source": "/src/nhl_shot_quality", "destination": { "service": "api" } },
+    { "source": "/src/nhl_shot_quality/(.*)", "destination": { "service": "api" } },
+    { "source": "/backend", "destination": { "service": "api" } },
+    { "source": "/backend/(.*)", "destination": { "service": "api" } },
+    { "source": "/demo_api", "destination": { "service": "api" } },
+    { "source": "/demo_api/(.*)", "destination": { "service": "api" } },
+    { "source": "/nhl_demo", "destination": { "service": "api" } },
+    { "source": "/nhl_demo/(.*)", "destination": { "service": "api" } },
+    { "source": "/scripts", "destination": { "service": "api" } },
+    { "source": "/scripts/(.*)", "destination": { "service": "api" } },
+    { "source": "/tests", "destination": { "service": "api" } },
+    { "source": "/tests/(.*)", "destination": { "service": "api" } },
+    { "source": "/analysis", "destination": { "service": "api" } },
+    { "source": "/analysis/(.*)", "destination": { "service": "api" } },
+    { "source": "/demo_manifest.json", "destination": { "service": "api" } },
+    { "source": "/pyproject.toml", "destination": { "service": "api" } },
+    { "source": "/requirements.txt", "destination": { "service": "api" } },
+    { "source": "/.env", "destination": { "service": "api" } },
+    { "source": "/.env.(.*)", "destination": { "service": "api" } },
+    { "source": "/.git", "destination": { "service": "api" } },
+    { "source": "/.git/(.*)", "destination": { "service": "api" } },
+    { "source": "/.vercel", "destination": { "service": "api" } },
+    { "source": "/.vercel/(.*)", "destination": { "service": "api" } },
+    { "source": "/.python-version", "destination": { "service": "api" } },
+    { "source": "/sqlite", "destination": { "service": "api" } },
+    { "source": "/sqlite3", "destination": { "service": "api" } },
+    { "source": "/joblib", "destination": { "service": "api" } },
+    { "source": "/pkl", "destination": { "service": "api" } },
+    { "source": "/pickle", "destination": { "service": "api" } },
+    { "source": "/zip", "destination": { "service": "api" } },
+    { "source": "/csv", "destination": { "service": "api" } },
+    { "source": "/db", "destination": { "service": "api" } },
+    { "source": "/env", "destination": { "service": "api" } },
+    {
+      "source": "/(.*)\\.(sqlite|sqlite3|sqlite-wal|sqlite-shm|sqlite-journal|db|joblib|pkl|pickle|zip|csv|env|py|pyc|pyo|log|toml|md)",
+      "destination": { "service": "api" }
+    },
+    {
+      "source": "/\\.(sqlite|sqlite3|sqlite-wal|sqlite-shm|sqlite-journal|db|joblib|pkl|pickle|zip|csv|env|py|pyc|pyo|log|toml|md)",
+      "destination": { "service": "api" }
+    },
+    { "source": "/(.*)", "destination": { "service": "frontend" } }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "X-Frame-Options", "value": "DENY" },
+        { "key": "Referrer-Policy", "value": "no-referrer" },
+        { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+      ]
+    }
+  ]
+}

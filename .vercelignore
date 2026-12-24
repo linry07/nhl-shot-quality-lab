@@ -1,0 +1,39 @@
+# Root-anchored exclusions (never break frontend/src/ or Vite assets/images).
+.vercel/
+.venv/
+/.pytest_cache/
+/.poc-cli/
+/node_modules/
+/frontend/node_modules/
+/artifacts/
+/data/
+/docs/
+/analysis/
+/tests/
+/scripts/
+/backend/
+/src/
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+*.zip
+*.joblib
+*.csv
+*.local
+*.log
+*:Zone.Identifier
+.env
+.env.*
+!.env.example
+
+# Ignore local setuptools build copies and everything in demo_api/artifacts/
+# except the 2 verified runtime files.
+demo_api/build/
+demo_api/artifacts/*
+!demo_api/artifacts/xg_model.joblib
+!demo_api/artifacts/model_evaluation_2025.json

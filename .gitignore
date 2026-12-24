@@ -1,4 +1,5 @@
 .venv/
+.vercel/
 __pycache__/
 .pytest_cache/
 *.py[cod]
@@ -30,6 +31,10 @@ data/historical/*
 # Trained artifacts, per-shot prediction CSVs, and run metrics are excluded by default.
 artifacts/*
 !artifacts/.gitkeep
+# Locally staged verified runtime copies for the Vercel demo service.
+demo_api/artifacts/
+# Setuptools build output generated inside demo_api/ during local CLI sync.
+demo_api/build/
 # Unused Vite starter files kept locally; omitted from public commit.
 /frontend/src/App.css
 /frontend/src/assets/hero.png

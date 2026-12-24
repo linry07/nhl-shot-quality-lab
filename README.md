@@ -167,9 +167,12 @@ Optional environment overrides are documented in [`.env.example`](.env.example).
 (cd frontend && npm run test && npm run lint && npm run typecheck && npm run build)
 ```
 
-## Deployment Recommendation (Future — Not Deployed)
+## Deployment Options (Future — Not Deployed)
 
-When ready to host publicly, build the frontend (`(cd frontend && npm run build)`) and serve `frontend/dist/` as static files behind a **same-origin reverse proxy** (e.g. Caddy or Nginx) that proxies `/health`, `/predict`, `/historical`, and `/evaluation` to the FastAPI `uvicorn` service. Mount `data/historical/shots.sqlite`, `artifacts/xg_model.joblib`, `artifacts/model_evaluation_2025.json`, **and the original training/test raw ZIPs (`data/raw/shots_2023.zip`, `data/raw/shots_2025.zip`)** on private **read-only** storage (not publicly distributed), because `GET /evaluation/benchmark` verifies those ZIP SHA256 hashes for freshness. Confirm applicable MoneyPuck redistribution/licensing terms before publishing source archives, derived row-level data, or trained models.
+- **Restricted Vercel Hobby demo (configured locally, not deployed):** A lean, self-contained Vite + FastAPI Vercel Services configuration lives in [vercel.json](vercel.json) and `demo_api/` (Python `3.14`), documented in [docs/VERCEL_DEMO_PLAN.md](docs/VERCEL_DEMO_PLAN.md). It serves only live `/predict` (verified `xg_model.joblib`), read-only aggregate `/evaluation/benchmark` (exact precomputed `model_evaluation_2025.json`), and `/health`. It excludes raw MoneyPuck ZIPs, `shots.sqlite`, and row-level CSVs; all `/historical/*` routes return backend-enforced `HTTP 403` and the demo UI (`npm run build:demo`, `VITE_APP_MODE=demo`) displays a clear **Local Only** notice. Runtime verification checks `demo_api/demo_manifest.json` against the immutable tracked trust anchor in `demo_api/nhl_demo/trust_anchor.py` with zero runtime raw-ZIP dependency.
+- **Full local WSL application (unchanged):** Keep using the local commands above (`backend/`, `src/nhl_shot_quality/`, `data/historical/shots.sqlite`, and default `frontend` build) for the complete 4-mode app including the 361,613-row Historical Shots Explorer and live raw-ZIP SHA256 freshness checks.
+
+Confirm applicable MoneyPuck redistribution/licensing terms before publishing any serialized model, aggregate benchmark, archive, or derived row-level data. No deployment, cloud project creation, or artifact upload has been performed.
 
 ## License
 
