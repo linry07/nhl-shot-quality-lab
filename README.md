@@ -2,6 +2,8 @@
 
 An explainable, full-stack NHL **expected goals (xG)** lab built with Python, scikit-learn, FastAPI, SQLite, React, and TypeScript. Explore counterfactual shot probabilities on an interactive offensive-zone rink, analyze 361,613 historical NHL unblocked shot attempts (2023–24 through 2025–26), compare players and teams on shared scales, and audit the deployed baseline model against MoneyPuck's precomputed `xGoal`.
 
+**Live demo (restricted public deployment):** [https://nhl-shot-quality-lab.vercel.app](https://nhl-shot-quality-lab.vercel.app) — serves live `/predict` (Single Shot & Compare Shots) and precomputed 2025–26 aggregate Model Evaluation with [MoneyPuck.com](https://moneypuck.com/data.htm) attribution. Historical Shots (`361,613`-row SQLite explorer) is **Local Only** on the hosted demo (`HTTP 403`) and available in full local WSL development below.
+
 ## Application Modes
 
 1. **Single Shot** — Click or keyboard-nudge anywhere inside the offensive zone (in front of the goal line, rounded boards) and toggle shot type, rebound, and rush to request live `P(goal | unblocked attempt, goalie in net)` predictions from `POST /predict` (`artifacts/xg_model.joblib`).
@@ -167,12 +169,12 @@ Optional environment overrides are documented in [`.env.example`](.env.example).
 (cd frontend && npm run test && npm run lint && npm run typecheck && npm run build)
 ```
 
-## Deployment Options (Future — Not Deployed)
+## Deployment & Live Demo
 
-- **Restricted Vercel Hobby demo (configured locally, not deployed):** A lean, self-contained Vite + FastAPI Vercel Services configuration lives in [vercel.json](vercel.json) and `demo_api/` (Python `3.14`), documented in [docs/VERCEL_DEMO_PLAN.md](docs/VERCEL_DEMO_PLAN.md). It serves only live `/predict` (verified `xg_model.joblib`), read-only aggregate `/evaluation/benchmark` (exact precomputed `model_evaluation_2025.json`), and `/health`. It excludes raw MoneyPuck ZIPs, `shots.sqlite`, and row-level CSVs; all `/historical/*` routes return backend-enforced `HTTP 403` and the demo UI (`npm run build:demo`, `VITE_APP_MODE=demo`) displays a clear **Local Only** notice. Runtime verification checks `demo_api/demo_manifest.json` against the immutable tracked trust anchor in `demo_api/nhl_demo/trust_anchor.py` with zero runtime raw-ZIP dependency.
+- **Live restricted Vercel Hobby demo:** [https://nhl-shot-quality-lab.vercel.app](https://nhl-shot-quality-lab.vercel.app) — lean, self-contained Vite + FastAPI Vercel Services deployment configured in [vercel.json](vercel.json) and `demo_api/` (Python `3.14`), documented in [docs/VERCEL_DEMO_PLAN.md](docs/VERCEL_DEMO_PLAN.md). It serves only live `/predict` (verified `xg_model.joblib`), read-only aggregate `/evaluation/benchmark` (exact precomputed `model_evaluation_2025.json`), and `/health`. It excludes raw MoneyPuck ZIPs, `shots.sqlite`, and row-level CSVs; all `/historical/*` routes return backend-enforced `HTTP 403` and the demo UI (`npm run build:demo`, `VITE_APP_MODE=demo`) displays a clear **Local Only** notice. Runtime verification checks `demo_api/demo_manifest.json` against the immutable tracked trust anchor in `demo_api/nhl_demo/trust_anchor.py` with zero runtime raw-ZIP dependency.
 - **Full local WSL application (unchanged):** Keep using the local commands above (`backend/`, `src/nhl_shot_quality/`, `data/historical/shots.sqlite`, and default `frontend` build) for the complete 4-mode app including the 361,613-row Historical Shots Explorer and live raw-ZIP SHA256 freshness checks.
 
-Confirm applicable MoneyPuck redistribution/licensing terms before publishing any serialized model, aggregate benchmark, archive, or derived row-level data. No deployment, cloud project creation, or artifact upload has been performed.
+Data credit: [MoneyPuck.com](https://moneypuck.com/data.htm) (noncommercial use with attribution; no raw archives or row-level data redistributed).
 
 ## License
 
