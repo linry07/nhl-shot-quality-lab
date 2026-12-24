@@ -1,0 +1,39 @@
+.venv/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+*.egg-info/
+.vscode/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.local
+*.log
+*:Zone.Identifier
+node_modules/
+dist/
+# Raw MoneyPuck datasets are large, downloaded locally, and excluded until redistribution terms are clarified.
+data/raw/*
+!data/raw/.gitkeep
+# Derived local historical SQLite database should not be committed.
+data/historical/*
+!data/historical/.gitkeep
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
+# Trained artifacts, per-shot prediction CSVs, and run metrics are excluded by default.
+artifacts/*
+!artifacts/.gitkeep
+# Unused Vite starter files kept locally; omitted from public commit.
+/frontend/src/App.css
+/frontend/src/assets/hero.png
+/frontend/src/assets/react.svg
+/frontend/src/assets/vite.svg
+/frontend/public/icons.svg
+/frontend/public/favicon.svg

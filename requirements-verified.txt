@@ -1,0 +1,15 @@
+# Verified direct & key runtime versions captured from local .venv (Python 3.14.6).
+# Install with: .venv/bin/python -m pip install -c requirements-verified.txt -e '.[api,dev,analysis]'
+numpy==2.5.5
+pandas==2.3.3
+scikit-learn==1.9.1
+joblib==1.6.0
+scipy==1.18.1
+fastapi==0.168.4
+uvicorn==0.58.0
+pydantic==2.14.4
+starlette==1.11.2
+pytest==9.2.0
+httpx==0.29.0
+httpx2==2.18.2
+matplotlib==3.11.2
